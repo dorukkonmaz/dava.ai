@@ -1,5 +1,9 @@
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.routes_agent import router as agent_router
 from app.core.config import settings
@@ -16,17 +20,15 @@ app.add_middleware(
 
 app.include_router(agent_router)
 
+WEB_DIR = Path(__file__).resolve().parent / "app" / "web"
+app.mount("/static", StaticFiles(directory=WEB_DIR), name="static")
+
 
 @app.get("/")
 def home():
-    return {
-        "status": True,
-        "message": settings.APP_NAME
-    }
+    return FileResponse(WEB_DIR / "index.html")
 
 
 @app.get("/health")
 def health():
-    return {
-        "status": True
-    }
+    return {"status": True}
