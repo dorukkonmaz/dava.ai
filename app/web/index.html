@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dava Agent UI</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Dava Agent Arayüzü</h1>
+      <p class="subtitle">FastAPI ile birlikte çalışan basit istemci katmanı.</p>
+
+      <label for="prompt">Prompt</label>
+      <textarea id="prompt" placeholder="Agent'a ne üretmesini istediğini yaz..."></textarea>
+
+      <button id="sendBtn">Gönder</button>
+
+      <section>
+        <h2>Yanıt</h2>
+        <pre id="result">Henüz sonuç yok.</pre>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
